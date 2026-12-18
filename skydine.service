@@ -1,0 +1,23 @@
+[Unit]
+Description=SkyDine Flask REST API (Gunicorn WSGI)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ec2-user
+Group=ec2-user
+WorkingDirectory=/opt/skydine/backend
+EnvironmentFile=/opt/skydine/.env
+ExecStart=/opt/skydine/backend/.venv/bin/gunicorn -c /opt/skydine/backend/gunicorn.conf.py app:app
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=30
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
